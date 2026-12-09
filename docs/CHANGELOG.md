@@ -611,6 +611,11 @@ All notable changes to Pulse AI will be documented in this file.
 
 ### Added
 
+- Added a crash history reader (`diagnostics/crashes.ts`): unexpected shutdowns, blue screens with stop code names, hardware errors and app crashes from the Windows event log. Events that are not real crashes are skipped.
+- Added per-session process history (`processHistory.ts`): processes ranked by CPU, GPU and disk load.
+- Added a temporary Diagnostics screen (`/diagnostics`) with recorder controls, live readings, saved sessions, sensor timings, process ranking and crash history.
+- Added `window.diagnostics.crashes(days)`.
+
 #### Diagnostics
 
 - Added a diagnostics data model (`types/diagnostics.ts`). Unavailable sensors are `null`, never `0`.
@@ -628,6 +633,7 @@ All notable changes to Pulse AI will be documented in this file.
 - Added the `window.diagnostics` preload API (`start`, `stop`, `status`, `list`, `getSamples`, `remove`).
 - Added `scripts/probe-sensors.mjs` to check which sensors a PC exposes.
 - Added Vitest tests for parsers, storage, recovery, recorder and signals.
+
 
 ### Changed
 

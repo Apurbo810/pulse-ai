@@ -350,6 +350,7 @@ Each feature will remain isolated while sharing common monitoring data through r
 
 ## Diagnostics Architecture
 
+Crash history is read on demand from the Windows event log (`crashes.ts`) and is not recorded per session.
 Diagnostics records how the PC behaves over a short session so Pulse AI can explain why it is slow. It runs in the Electron main process. A button starts it today, and the AI assistant will call the same API in Week 8.
 
 ```text
@@ -409,13 +410,17 @@ pulse-ai
 │     │     ├─ devices.ts
 │     │     ├─ diagnostics
 │     │     │  ├─ counters.ts
+│     │     │  ├─ crashes.ts
 │     │     │  ├─ index.ts
 │     │     │  ├─ parsers.ts
+│     │     │  ├─ processCounters.ts
 │     │     │  ├─ recorder.ts
 │     │     │  ├─ recovery.ts
 │     │     │  ├─ sensors.ts
 │     │     │  ├─ storage.ts
 │     │     │  └─ __tests__
+│     │     │     ├─ counters-network.test.ts
+│     │     │     ├─ crashes.test.ts
 │     │     │     ├─ parsers-extra.test.ts
 │     │     │     ├─ recorder.test.ts
 │     │     │     ├─ recovery.test.ts
@@ -440,7 +445,8 @@ pulse-ai
 │     │     └─ win-unpacked
 │     ├─ scripts
 │     │  ├─ probe-result.json
-│     │  └─ probe-sensors.mjs
+│     │  ├─ probe-sensors.mjs
+│     │  └─ time-sensors.mjs
 │     ├─ src
 │     │  ├─ app
 │     │  │  ├─ App.css
@@ -499,8 +505,12 @@ pulse-ai
 │     │  │  │  │  └─ StatCard.tsx
 │     │  │  │  └─ DashboardPage.tsx
 │     │  │  ├─ diagnostics
+│     │  │  │  ├─ DiagnosticsPage.tsx
+│     │  │  │  ├─ processHistory.ts
 │     │  │  │  ├─ signals.ts
+│     │  │  │  ├─ useDiagnostics.ts
 │     │  │  │  └─ __tests__
+│     │  │  │     ├─ processHistory.test.ts
 │     │  │  │     └─ signals.test.ts
 │     │  │  ├─ gaming
 │     │  │  ├─ monitoring

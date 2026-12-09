@@ -14,13 +14,17 @@ pulse-ai
 │     │     ├─ devices.ts
 │     │     ├─ diagnostics
 │     │     │  ├─ counters.ts
+│     │     │  ├─ crashes.ts
 │     │     │  ├─ index.ts
 │     │     │  ├─ parsers.ts
+│     │     │  ├─ processCounters.ts
 │     │     │  ├─ recorder.ts
 │     │     │  ├─ recovery.ts
 │     │     │  ├─ sensors.ts
 │     │     │  ├─ storage.ts
 │     │     │  └─ __tests__
+│     │     │     ├─ counters-network.test.ts
+│     │     │     ├─ crashes.test.ts
 │     │     │     ├─ parsers-extra.test.ts
 │     │     │     ├─ recorder.test.ts
 │     │     │     ├─ recovery.test.ts
@@ -45,7 +49,8 @@ pulse-ai
 │     │     └─ win-unpacked
 │     ├─ scripts
 │     │  ├─ probe-result.json
-│     │  └─ probe-sensors.mjs
+│     │  ├─ probe-sensors.mjs
+│     │  └─ time-sensors.mjs
 │     ├─ src
 │     │  ├─ app
 │     │  │  ├─ App.css
@@ -104,8 +109,12 @@ pulse-ai
 │     │  │  │  │  └─ StatCard.tsx
 │     │  │  │  └─ DashboardPage.tsx
 │     │  │  ├─ diagnostics
+│     │  │  │  ├─ DiagnosticsPage.tsx
+│     │  │  │  ├─ processHistory.ts
 │     │  │  │  ├─ signals.ts
+│     │  │  │  ├─ useDiagnostics.ts
 │     │  │  │  └─ __tests__
+│     │  │  │     ├─ processHistory.test.ts
 │     │  │  │     └─ signals.test.ts
 │     │  │  ├─ gaming
 │     │  │  ├─ monitoring
