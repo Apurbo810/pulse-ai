@@ -148,3 +148,36 @@ export interface SensorTiming {
   maxMs: number;
   failures: number;
 }
+
+
+
+export type CrashKind =
+  | "unexpected-shutdown"
+  | "bluescreen"
+  | "hardware-error"
+  | "app-crash";
+
+export interface CrashEvent {
+  t: number; // ms since epoch
+  kind: CrashKind;
+  title: string;
+  detail: string;
+  app?: string;
+  module?: string;
+  exceptionCode?: string;
+  exceptionName?: string | null;
+  bugcheck?: number; // stop code, bluescreen only
+  bugcheckName?: string | null;
+  component?: string; // hardware errors
+  source?: string;
+  fatal?: boolean;
+}
+
+export interface CrashHistory {
+  generatedAt: number;
+  days: number;
+  available: boolean; // false if the event log could not be read
+  error?: string;
+  events: CrashEvent[]; // newest first
+  counts: Record<CrashKind, number>;
+}
