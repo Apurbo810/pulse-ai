@@ -8,6 +8,7 @@ import {
   Bot,
   Settings,
   ShieldAlert,
+  Stethoscope
 } from "lucide-react";
 
 
@@ -36,6 +37,11 @@ export const navigation = [
     title: "Analysis",
     href: "/analysis",
     icon: ShieldAlert,
+  },
+  {
+    title: "Diagnostics",
+    icon: Stethoscope,
+    href: "/diagnostics",
   },
   {
     title: "Gaming",
