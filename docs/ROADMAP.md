@@ -189,7 +189,13 @@ Completed but only optional left.
 
 ---
 
-## Phase 4 — History & Analytics
+## 🚧 Phase 4 — History & Analytics
+
+**Status:** In Progress
+
+> Record system behaviour during a diagnostic session so Pulse AI can explain why the PC is slow.
+
+### Original goals
 
 - [ ] CPU history
 - [ ] Process history
@@ -197,8 +203,24 @@ Completed but only optional left.
 - [ ] Resource trends
 - [ ] Daily reports
 - [ ] Export diagnostics
-- [ ] Diagnostic session recorder (Day 2)
-- [ ] Diagnosis engine and report   
+
+### Diagnostics foundation
+
+- [x] Day 1: data model, JSONL session storage with crash-safe appends, sensor probe script
+- [x] Day 2: session recorder (CPU, memory, GPU, disk, network, top processes) with start/stop API
+- [x] Day 3: per-process GPU and disk sampling, primary network adapter selection, GPU throttle decoding, CPU throttling signal, interrupted-session recovery, per-sensor timing
+- [ ] Day 3 real-PC validation (60-second recording under CS2 load)
+- [ ] Day 4: process history, crash history from the Windows Event Log, temporary Diagnostics screen
+- [ ] Day 5: "Diagnose my PC" UI and history page with charts
+- [ ] Day 6: diagnosis engine and report, export, daily summary
+- [ ] Day 7: second-PC test, fixes, documentation
+
+### Known limitations
+
+- CPU temperature and voltage are not available without a hardware library (kept as empty fields)
+- Per-process GPU and disk counters use English counter names (untested on non-English Windows)
+- GPU temperature, power and throttle reasons need an NVIDIA GPU (`nvidia-smi`)
+- Dashboard and recorder both call `si.networkStats()`; a central network sampler is planned
 
 ---
 
