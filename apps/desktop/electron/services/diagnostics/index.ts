@@ -7,18 +7,17 @@ import si from "systeminformation";
 
 import type { StartOptions } from "../../../src/types/diagnostics";
 import { CounterStream } from "./counters";
-import { pickTopProcesses } from "./parsers";
+import { pickPrimaryNetwork, pickTopProcesses } from "./parsers";
 import { Recorder, type SamplerDeps } from "./recorder";
 import { recoverInterruptedSessions } from "./recovery";
 import {
   readHardwareSummary,
   readIsAdmin,
-  readNetwork,
   readNvidia,
 } from "./sensors";
 import { JsonlSessionStore, isValidSessionId } from "./storage";
 import { getCpuInfo, getCpuPerCore, getGpuInfo } from "../system";
-import { getDiskUsageByProcess, getGpuUsageByProcess } from "../process";
+import { readProcessCounters } from "./processCounters";
 
 // The renderer can send anything, so only accept plain numbers.
 // Recordings started from the UI are always "manual".
@@ -54,17 +53,25 @@ export function createDiagnostics() {
 
     readCounters: () => counters.read(),
     readGpu: readNvidia,
-    readNetwork,
+        // Network speed comes from the counter stream that is already running
+    readNetwork: async () => {
+      const rows = counters.read().networkAdapters ?? [];
+      return pickPrimaryNetwork(
+        rows.map((r) => ({ iface: r.name, operstate: "up", rx_sec: r.down, tx_sec: r.up }))
+      );
+    },
+
+// apps/desktop/electron/services/diagnostics/index.ts  (replaces the whole readTopProcesses block)
 
     readTopProcesses: async () => {
-      // GPU and disk per process come from Windows counters, so read them
-      // together with the process list
-      const [processes, gpu, disk] = await Promise.all([
+      const [processes, perProcess] = await Promise.all([
         si.processes(),
-        getGpuUsageByProcess(),
-        getDiskUsageByProcess(),
+        readProcessCounters(),
       ]);
-      return pickTopProcesses(processes.list, 5, 3, { gpu, disk });
+      return pickTopProcesses(processes.list, 5, 3, {
+        gpu: perProcess.gpu,
+        disk: perProcess.disk,
+      });
     },
 
     readHardware: async () => {

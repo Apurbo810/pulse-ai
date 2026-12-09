@@ -59,11 +59,18 @@ export function parseNvidiaCsv(output: string): NvidiaReading | null {
 
 // ---------- Windows performance counters ----------
 
+export interface NetworkCounterRow {
+  name: string;
+  down: number; // bytes per second
+  up: number;
+}
+
 export interface CounterValues {
   performancePercent: Reading;
   pageFileUsedPercent: Reading;
   diskQueue: Reading;
   diskActivePercent: Reading;
+  networkAdapters?: NetworkCounterRow[]; // one row per adapter
 }
 
 export const EMPTY_COUNTERS: CounterValues = {
@@ -72,6 +79,8 @@ export const EMPTY_COUNTERS: CounterValues = {
   diskQueue: null,
   diskActivePercent: null,
 };
+
+const NETWORK_PATH = /network interface\((.+)\)\\bytes (received|sent)\/sec$/i;
 
 /** Parses one JSON line of { "<counter path>": value } from the PowerShell stream. */
 export function parseCounterLine(line: string): CounterValues | null {
@@ -84,12 +93,20 @@ export function parseCounterLine(line: string): CounterValues | null {
   if (!parsed || typeof parsed !== "object") return null;
 
   const result: CounterValues = { ...EMPTY_COUNTERS };
+  const adapters = new Map<string, NetworkCounterRow>();
 
   for (const [path, value] of Object.entries(parsed as Record<string, unknown>)) {
     const key = path.toLowerCase();
     const reading = toReading(value);
 
-    if (key.endsWith("\\% processor performance")) {
+    const net = key.match(NETWORK_PATH);
+    if (net) {
+      if (reading === null) continue;
+      const row = adapters.get(net[1]) ?? { name: net[1], down: 0, up: 0 };
+      if (net[2] === "received") row.down = reading;
+      else row.up = reading;
+      adapters.set(net[1], row);
+    } else if (key.endsWith("\\% processor performance")) {
       result.performancePercent = reading;
     } else if (key.endsWith("\\paging file(_total)\\% usage")) {
       result.pageFileUsedPercent = reading;
@@ -100,6 +117,7 @@ export function parseCounterLine(line: string): CounterValues | null {
     }
   }
 
+  if (adapters.size > 0) result.networkAdapters = [...adapters.values()];
   return result;
 }
 

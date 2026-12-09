@@ -14,6 +14,8 @@ const COUNTERS = [
   "\\Paging File(_Total)\\% Usage",
   "\\PhysicalDisk(_Total)\\Avg. Disk Queue Length",
   "\\PhysicalDisk(_Total)\\% Disk Time",
+  "\\Network Interface(*)\\Bytes Received/sec",
+  "\\Network Interface(*)\\Bytes Sent/sec",
 ];
 
 function buildCommand(intervalSec: number): string {

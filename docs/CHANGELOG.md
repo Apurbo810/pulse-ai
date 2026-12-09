@@ -647,7 +647,6 @@ All notable changes to Pulse AI will be documented in this file.
 
 ### Known Issues
 
-- Day 3 real-PC validation is still to be repeated after the scheduling rewrite.
 - CPU temperature and voltage are not collected.
 - Known games such as `cs2.exe` still appear as "High CPU Usage" in the analysis.
 - The Content Security Policy warning in development has not been addressed.
