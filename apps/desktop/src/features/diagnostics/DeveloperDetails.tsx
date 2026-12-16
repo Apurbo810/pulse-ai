@@ -1,19 +1,12 @@
-// apps/desktop/src/features/diagnostics/DiagnosticsPage.tsx
+// apps/desktop/src/features/diagnostics/DeveloperDetails.tsx
 
 import { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { CrashHistory, Sample, SessionMeta } from "@/types/diagnostics";
+import type { CrashHistory, RecorderStatus, Sample, SessionMeta } from "@/types/diagnostics";
 
 import { summarizeProcesses } from "./processHistory";
-import { useDiagnostics } from "./useDiagnostics";
-
-const DURATIONS = [
-  { label: "30 seconds", ms: 30_000 },
-  { label: "1 minute", ms: 60_000 },
-  { label: "5 minutes", ms: 300_000 },
-];
 
 const KIND_LABEL: Record<string, string> = {
   "unexpected-shutdown": "Unexpected shutdowns",
@@ -37,7 +30,7 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-function LastSample({ sample }: { sample: Sample }) {
+export function LastSample({ sample }: { sample: Sample }) {
   const s = sample;
   return (
     <div className="grid gap-x-8 md:grid-cols-2">
@@ -66,7 +59,7 @@ function LastSample({ sample }: { sample: Sample }) {
   );
 }
 
-function SessionDetails({ session }: { session: SessionMeta }) {
+export function SessionDetails({ session }: { session: SessionMeta }) {
   const [samples, setSamples] = useState<Sample[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -168,7 +161,7 @@ function SessionDetails({ session }: { session: SessionMeta }) {
   );
 }
 
-function CrashPanel() {
+export function CrashPanel() {
   const [history, setHistory] = useState<CrashHistory | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -229,92 +222,63 @@ function CrashPanel() {
   );
 }
 
-export default function DiagnosticsPage() {
-  const { status, sessions, error, start, stop, remove } = useDiagnostics();
-  const [duration, setDuration] = useState(60_000);
+export default function DeveloperDetails({
+  status,
+  sessions,
+}: {
+  status: RecorderStatus;
+  sessions: SessionMeta[];
+}) {
+  const [open, setOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const selected = sessions.find((s) => s.id === selectedId) ?? null;
+  const finished = sessions.filter((s) => s.state !== "recording");
+  const selected = finished.find((s) => s.id === selectedId) ?? null;
 
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="text-3xl font-bold">Diagnostics</h1>
-        <p className="text-muted-foreground">Temporary test screen for the session recorder.</p>
-      </div>
+    <Card>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <CardTitle>Developer details</CardTitle>
+        <Button size="sm" variant="outline" onClick={() => setOpen((o) => !o)}>
+          {open ? "Hide" : "Show"}
+        </Button>
+      </CardHeader>
 
-      {error && <p className="rounded-md border border-destructive/40 p-3 text-sm text-destructive">{error}</p>}
-
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>
-            {status.recording
-              ? `Recording… ${secs(status.elapsedMs)} · ${status.sampleCount} samples`
-              : "Recorder idle"}
-          </CardTitle>
-          <div className="flex items-center gap-2">
-            <select
-              className="rounded-md border bg-background px-3 py-2 text-sm"
-              value={duration}
-              disabled={status.recording}
-              onChange={(e) => setDuration(Number(e.target.value))}
-            >
-              {DURATIONS.map((d) => <option key={d.ms} value={d.ms}>{d.label}</option>)}
-            </select>
-            {status.recording ? (
-              <Button variant="destructive" onClick={() => void stop()}>Stop</Button>
+      {open && (
+        <CardContent className="space-y-6">
+          <div>
+            <p className="mb-2 text-sm font-semibold">Latest reading</p>
+            {status.lastSample ? (
+              <LastSample sample={status.lastSample} />
             ) : (
-              <Button onClick={() => void start(duration)}>Start recording</Button>
+              <p className="text-sm text-muted-foreground">Start a recording to see live readings here.</p>
             )}
           </div>
-        </CardHeader>
-        <CardContent>
-          {status.lastSample ? (
-            <LastSample sample={status.lastSample} />
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              {status.recording ? "Waiting for the first sample…" : "Start a recording to see live readings here."}
-            </p>
-          )}
-        </CardContent>
-      </Card>
 
-      <Card>
-        <CardHeader><CardTitle>Saved sessions</CardTitle></CardHeader>
-        <CardContent className="space-y-4">
-          {sessions.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No sessions yet.</p>
-          ) : (
-            <ul className="space-y-1">
-              {sessions.map((s) => (
-                <li key={s.id} className="flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(s.id === selectedId ? null : s.id)}
-                    className={`flex-1 rounded-md border px-3 py-2 text-left text-sm transition hover:border-primary/40 ${s.id === selectedId ? "border-primary" : ""}`}
-                  >
-                    {time(s.startedAt)} · {s.sampleCount} samples · {s.state ?? "unknown"}
-                  </button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={status.session?.id === s.id}
-                    onClick={() => {
-                      if (s.id === selectedId) setSelectedId(null);
-                      void remove(s.id);
-                    }}
-                  >
-                    Delete
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {selected && <SessionDetails key={selected.id} session={selected} />}
-        </CardContent>
-      </Card>
+          <div className="space-y-3">
+            <p className="text-sm font-semibold">Session details</p>
+            {finished.length === 0 ? (
+              <p className="text-sm text-muted-foreground">No finished sessions yet.</p>
+            ) : (
+              <select
+                className="rounded-md border bg-background px-3 py-2 text-sm"
+                value={selected?.id ?? ""}
+                onChange={(e) => setSelectedId(e.target.value || null)}
+              >
+                <option value="">Choose a session…</option>
+                {finished.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {time(s.startedAt)} · {s.sampleCount} samples
+                  </option>
+                ))}
+              </select>
+            )}
+            {selected && <SessionDetails key={selected.id} session={selected} />}
+          </div>
 
-      <CrashPanel />
-    </div>
+          <CrashPanel />
+        </CardContent>
+      )}
+    </Card>
   );
 }

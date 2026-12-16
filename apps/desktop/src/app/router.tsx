@@ -7,7 +7,6 @@ import MonitoringPage from "@/features/monitoring/pages/MonitoringPage";
 import StoragePage from "@/features/storage/pages/StoragePage";
 import ProcessesPage from "@/features/processes/ProcessesPage";
 import AnalysisPage from "@/features/analysis/AnalysisPage";
-import DiagnosticsPage from "@/features/diagnostics/DiagnosticsPage";
 import DiagnosePage from "@/features/diagnostics/DiagnosePage";
 import HistoryPage from "@/features/diagnostics/HistoryPage";
 
@@ -35,10 +34,6 @@ export const router = createBrowserRouter([
       {
         path: "analysis",
         element: <AnalysisPage />,
-      },
-      {
-        path: "diagnostics",
-        element: <DiagnosticsPage />,
       },
       {
         path: "diagnose",

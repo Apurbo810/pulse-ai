@@ -5,7 +5,10 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+import DiagnosisReportPanel from "./DiagnosisReportPanel";
+import DeveloperDetails from "./DeveloperDetails";
 import SessionCharts from "./SessionCharts";
+import { useDiagnosisReport } from "./useDiagnosisReport";
 import { useDiagnostics } from "./useDiagnostics";
 import { useSessionSamples } from "./useSessionSamples";
 
@@ -33,6 +36,7 @@ export default function DiagnosePage() {
   const picked = finished.find((s) => s.id === pickedId) ?? null;
   const shown = picked ?? finished[0] ?? null; // newest first
   const { samples, loading, error: loadError } = useSessionSamples(shown?.id ?? null);
+  const { report, crashesLoading } = useDiagnosisReport(shown, samples);
 
   const total = status.maxDurationMs ?? length;
   const progress = Math.min(100, Math.round((status.elapsedMs / total) * 100));
@@ -136,9 +140,10 @@ export default function DiagnosePage() {
           <p className="text-sm text-muted-foreground">
             {shown.sampleCount} samples
             {shown.endedAt ? ` over ${secs(shown.endedAt - shown.startedAt)}` : ""}. Gaps in a line mean the
-            PC did not report that value at that moment. The explanation of what these charts mean comes with
-            the diagnosis engine.
+            PC did not report that value at that moment.
           </p>
+
+          {report && <DiagnosisReportPanel report={report} crashesLoading={crashesLoading} />}
 
           {loadError && <p className="text-sm text-destructive">{loadError}</p>}
           {loading && <p className="text-sm text-muted-foreground">Loading samples…</p>}
@@ -149,6 +154,8 @@ export default function DiagnosePage() {
           <p className="text-sm text-muted-foreground">No recordings yet. Press "Diagnose my PC" to make one.</p>
         )
       )}
+
+      <DeveloperDetails status={status} sessions={sessions} />
     </div>
   );
 }

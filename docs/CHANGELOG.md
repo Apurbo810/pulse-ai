@@ -615,6 +615,12 @@ All notable changes to Pulse AI will be documented in this file.
 - Added per-session process history (`processHistory.ts`): processes ranked by CPU, GPU and disk load.
 - Added a temporary Diagnostics screen (`/diagnostics`) with recorder controls, live readings, saved sessions, sensor timings, process ranking and crash history.
 - Added `window.diagnostics.crashes(days)`.
+- Added the Diagnose page: start a recording with a progress bar and live readings, then see charts for CPU, CPU clock, memory, GPU, GPU temperature, disk and network.
+- Added the History page: open a saved session or compare two, with a statistics table and overlay charts.
+- Added a "Developer details" section on Diagnose (latest reading, session details, crash history).
+- Changed the page header to show the current page title.
+- Fixed disk active time above 100 % in charts and fixed "-0" in comparison changes.
+
 
 #### Diagnostics
 
