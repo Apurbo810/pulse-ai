@@ -61,6 +61,14 @@ describe("buildMetric", () => {
     expect(points.length).toBeLessThanOrEqual(100);
     expect(stats?.max).toBe(100); // the spike is still reported
   });
+
+  it("caps disk active time at 100 %, like Task Manager", () => {
+    const disk = METRICS.find((m) => m.key === "disk")!;
+    const high = { ...sample(0), disk: { activePercent: 619, queueLength: null } };
+    const { points, stats } = buildMetric([high, { ...sample(1000), disk: { activePercent: 30, queueLength: null } }], disk);
+    expect(points.map((p) => p.value)).toEqual([100, 30]);
+    expect(stats?.max).toBe(100);
+  });
 });
 
 describe("seriesStats", () => {

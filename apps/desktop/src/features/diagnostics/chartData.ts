@@ -30,7 +30,17 @@ export const METRICS: MetricDef[] = [
   { key: "memory", label: "Memory used", unit: "%", axis: "percent", color: "#7c3aed", digits: 0, pick: (s) => s.memory.usedPercent },
   { key: "gpu", label: "GPU usage", unit: "%", axis: "percent", color: "#16a34a", digits: 0, pick: (s) => s.gpu.usage },
   { key: "gpuTemp", label: "GPU temperature", unit: "°C", axis: "auto", color: "#dc2626", digits: 0, pick: (s) => s.gpu.temperatureC },
-  { key: "disk", label: "Disk active time", unit: "%", axis: "percent", color: "#ea580c", digits: 0, pick: (s) => s.disk.activePercent },
+  {
+    key: "disk",
+    label: "Disk active time",
+    unit: "%",
+    axis: "percent",
+    color: "#ea580c",
+    digits: 0,
+    // The Windows counter can exceed 100 when the queue is long. Task Manager caps it.
+    pick: (s) =>
+      s.disk.activePercent === null ? null : Math.min(100, s.disk.activePercent),
+  },
   {
     key: "network",
     label: "Network download",

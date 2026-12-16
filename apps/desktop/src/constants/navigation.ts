@@ -10,6 +10,7 @@ import {
   ShieldAlert,
   Stethoscope,
   HeartPulse,
+  History,
 } from "lucide-react";
 
 
@@ -43,6 +44,11 @@ export const navigation = [
     title: "Diagnose",
     icon: HeartPulse,
     href: "/diagnose",
+  },
+  {
+    title: "History",
+    icon: History,
+    href: "/history",
   },
   {
     title: "Diagnostics (dev)",
