@@ -140,6 +140,7 @@ export interface RecorderStatus {
   elapsedMs: number;
   sampleCount: number;
   lastSample: Sample | null;
+  maxDurationMs?: number; // planned length of the recording in progress
 }
 
 export interface SensorTiming {

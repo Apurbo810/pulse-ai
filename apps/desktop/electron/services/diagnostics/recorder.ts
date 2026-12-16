@@ -330,6 +330,7 @@ export class Recorder {
       elapsedMs: active ? Date.now() - active.meta.startedAt : 0,
       sampleCount: active?.collected ?? 0,
       lastSample: active?.lastSample ?? null,
+      maxDurationMs: active?.maxDurationMs,
     };
   }
 
