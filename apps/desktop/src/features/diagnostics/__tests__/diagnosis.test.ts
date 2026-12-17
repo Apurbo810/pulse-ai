@@ -86,6 +86,17 @@ describe("memory", () => {
     expect(find(diagnose(session(), run(20, { mem: 88 })), "memory-pressure")?.severity).toBe("medium");
     expect(find(diagnose(session(), run(20, { mem: 80 })), "memory-pressure")).toBeUndefined();
   });
+
+  it("does not tell the user to restart a Windows system process", () => {
+    const r = diagnose(
+      session(),
+      run(20, { mem: 90, top: [proc("Memory Compression", { memoryMB: 2800 }), proc("cs2.exe", { memoryMB: 1900 })] })
+    );
+    const f = find(r, "memory-pressure")!;
+    expect(f.evidence.join(" ")).toContain("Memory Compression");
+    expect(f.actions.join(" ")).toContain("cs2.exe");
+    expect(f.actions.join(" ")).not.toContain("Memory Compression");
+  });
 });
 
 describe("cpu", () => {
@@ -161,6 +172,7 @@ describe("system instability", () => {
     ];
     const f = find(diagnose(session(), run(20), crashHistory(events)), "system-instability")!;
     expect(f.severity).toBe("high");
+    expect(f.source).toBe("event-log");
     expect(f.evidence.join(" ")).toContain("13 unexpected shutdowns");
     expect(f.evidence.join(" ")).toContain("VIDEO_TDR_FAILURE");
     expect(f.summary).toContain("cannot say why");

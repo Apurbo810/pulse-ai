@@ -41,7 +41,9 @@ export default function DiagnosisReportPanel({
             <p className="text-sm text-muted-foreground">{f.summary}</p>
 
             <div>
-              <p className="text-xs font-semibold uppercase text-muted-foreground">What the recording showed</p>
+              <p className="text-xs font-semibold uppercase text-muted-foreground">
+                {f.source === "event-log" ? "What Windows recorded" : "What the recording showed"}
+              </p>
               <ul className="list-inside list-disc text-sm">
                 {f.evidence.map((line, i) => (
                   <li key={i}>{line}</li>

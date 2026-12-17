@@ -117,6 +117,7 @@ export interface DiagnosisFinding {
   confidence: Confidence;
   evidence: string[]; // for example "Code.exe averaged 42% CPU over 5 minutes"
   actions: string[];
+  source?: "recording" | "event-log"; // where the evidence comes from
 }
 
 export interface DiagnosisReport {

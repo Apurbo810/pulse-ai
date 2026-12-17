@@ -81,6 +81,16 @@ function top(
 const list = (items: ProcessSummary[], fmt: (p: ProcessSummary) => string) =>
   items.map((p) => `${p.name} (${fmt(p)})`).join(", ");
 
+const SYSTEM_PROCESSES = new Set([
+  "system", "system idle process", "registry", "memory compression", "secure system",
+  "smss.exe", "csrss.exe", "wininit.exe", "services.exe", "lsass.exe", "lsaiso.exe",
+  "svchost.exe", "dwm.exe", "fontdrvhost.exe", "audiodg.exe",
+]);
+
+/** The first program a user can actually act on, skipping Windows system processes. */
+const firstApp = (items: ProcessSummary[]) =>
+  items.find((p) => !SYSTEM_PROCESSES.has(p.name.toLowerCase()));
+
 // ---------- rules ----------
 
 const memoryRule: Rule = (c) => {
@@ -110,7 +120,7 @@ const memoryRule: Rule = (c) => {
     evidence,
     actions: [
       "Close programs and browser tabs you are not using.",
-      heavy[0] ? `Restart ${heavy[0].name}, since it held the most memory.` : "Restart programs that have been open for a long time.",
+      firstApp(heavy) ? `Restart ${firstApp(heavy)!.name}, since it is among the largest memory users.` : "Restart programs that have been open for a long time.",
       "If memory is always this high with few programs open, more RAM would help.",
     ],
   };
@@ -140,7 +150,7 @@ const cpuRule: Rule = (c) => {
     evidence,
     actions: [
       "Close programs you do not need while this happens.",
-      busy[0] ? `Check ${busy[0].name} first, since it used the most CPU.` : "Check which program is using the most CPU in the Processes page.",
+      firstApp(busy) ? `Check ${firstApp(busy)!.name} first, since it used the most CPU.` : "Check which program is using the most CPU in the Processes page.",
       "If one program stays at high CPU for no reason, restart or update it.",
     ],
   };
@@ -216,7 +226,7 @@ const diskRule: Rule = (c) => {
     evidence,
     actions: [
       "Let updates, backups and antivirus scans finish.",
-      writers[0] ? `Check ${writers[0].name}, which wrote or read the most data.` : "Check the Processes page for programs with heavy disk use.",
+      firstApp(writers) ? `Check ${firstApp(writers)!.name}, which read or wrote the most data.` : "Check the Processes page for programs with heavy disk use.",
       ...(hdds.length ? ["Move games and heavy programs to an SSD if you have one."] : []),
     ],
   };
@@ -336,6 +346,7 @@ const instabilityRule: Rule = (c) => {
           ? "medium"
           : "low",
     confidence: "high",
+    source: "event-log",
     evidence,
     actions: [
       "Open Reliability history in Windows (search for it in the Start menu) to see when each crash happened.",
