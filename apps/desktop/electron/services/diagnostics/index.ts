@@ -5,7 +5,7 @@ import path from "node:path";
 import os from "node:os";
 import si from "systeminformation";
 
-import type { StartOptions } from "../../../src/types/diagnostics";
+import { OWN_PROCESS_NAME, type StartOptions } from "../../../src/types/diagnostics";
 import { CounterStream } from "./counters";
 import { pickPrimaryNetwork, pickTopProcesses } from "./parsers";
 import { Recorder, type SamplerDeps } from "./recorder";
@@ -70,7 +70,14 @@ export function createDiagnostics() {
         si.processes(),
         readProcessCounters(),
       ]);
-      return pickTopProcesses(processes.list, 5, 3, {
+
+      // Label Pulse AI's own processes, so the report can tell them from your programs
+      const own = new Set(app.getAppMetrics().map((metric) => metric.pid));
+      const list = processes.list.map((p) =>
+        own.has(p.pid) ? { ...p, name: OWN_PROCESS_NAME } : p
+      );
+
+      return pickTopProcesses(list, 5, 3, {
         gpu: perProcess.gpu,
         disk: perProcess.disk,
       });

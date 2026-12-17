@@ -74,6 +74,11 @@ describe("markdownExport", () => {
     expect(empty.content).toContain("| CPU usage | — | — |");
     expect(empty.content).not.toContain("## Heaviest programs");
   });
+
+  it("uses readable names for sensors this PC did not report", () => {
+    expect(out.content).toContain("CPU temperature");
+    expect(out.content).not.toContain("cpuTemperature");
+  });
 });
 
 describe("jsonExport", () => {

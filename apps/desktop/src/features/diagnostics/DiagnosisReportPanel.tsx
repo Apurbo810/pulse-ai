@@ -3,19 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SeverityBadge from "@/features/analysis/SeverityBadge";
 import type { DiagnosisReport } from "@/types/diagnostics";
-
-const SENSOR_LABEL: Record<string, string> = {
-  cpuTemperature: "CPU temperature",
-  cpuVoltage: "CPU voltage",
-  gpuTemperature: "GPU temperature",
-  gpuPower: "GPU power",
-  gpuClock: "GPU clock",
-  gpuUsage: "GPU usage",
-  cpuPerformance: "CPU clock speed",
-  pageFile: "page file",
-  diskActivity: "disk activity",
-  diskQueue: "disk queue",
-};
+import { sensorLabel } from "./sensorLabels";
 
 export default function DiagnosisReportPanel({
   report,
@@ -71,7 +59,7 @@ export default function DiagnosisReportPanel({
         {report.unavailableSensors.length > 0 && (
           <p className="text-xs text-muted-foreground">
             Not available on this PC, so not used:{" "}
-            {report.unavailableSensors.map((k) => SENSOR_LABEL[k] ?? k).join(", ")}.
+            {report.unavailableSensors.map(sensorLabel).join(", ")}.
           </p>
         )}
       </CardContent>

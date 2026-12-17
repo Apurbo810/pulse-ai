@@ -194,3 +194,5 @@ export interface ExportResult {
   saved: boolean;
   path?: string;
 }
+
+export const OWN_PROCESS_NAME = "Pulse AI (this app)";

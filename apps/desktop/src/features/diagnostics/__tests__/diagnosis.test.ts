@@ -97,6 +97,16 @@ describe("memory", () => {
     expect(f.actions.join(" ")).toContain("cs2.exe");
     expect(f.actions.join(" ")).not.toContain("Memory Compression");
   });
+
+  it("never tells the user to restart Pulse AI itself", () => {
+    const r = diagnose(
+      session(),
+      run(20, { mem: 90, top: [proc("Pulse AI (this app)", { memoryMB: 3000 }), proc("cs2.exe", { memoryMB: 1900 })] })
+    );
+    const f = find(r, "memory-pressure")!;
+    expect(f.actions.join(" ")).toContain("cs2.exe");
+    expect(f.actions.join(" ")).not.toContain("Pulse AI");
+  });
 });
 
 describe("cpu", () => {

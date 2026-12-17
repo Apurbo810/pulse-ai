@@ -11,6 +11,7 @@ import type {
   SensorKey,
   SessionMeta,
 } from "@/types/diagnostics";
+import { OWN_PROCESS_NAME } from "@/types/diagnostics";
 
 import { summarizeProcesses, type ProcessHistory, type ProcessSummary } from "./processHistory";
 import {
@@ -85,6 +86,7 @@ const SYSTEM_PROCESSES = new Set([
   "system", "system idle process", "registry", "memory compression", "secure system",
   "smss.exe", "csrss.exe", "wininit.exe", "services.exe", "lsass.exe", "lsaiso.exe",
   "svchost.exe", "dwm.exe", "fontdrvhost.exe", "audiodg.exe",
+  OWN_PROCESS_NAME.toLowerCase(),
 ]);
 
 /** The first program a user can actually act on, skipping Windows system processes. */

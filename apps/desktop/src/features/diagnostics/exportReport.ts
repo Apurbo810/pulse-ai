@@ -10,6 +10,7 @@ import type {
 
 import { METRICS, type SeriesStats } from "./chartData";
 import { summarizeProcesses } from "./processHistory";
+import { sensorLabel } from "./sensorLabels";
 import { summarizeSession } from "./sessionStats";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -102,7 +103,7 @@ export function markdownExport(
     lines.push(
       "## Not available on this PC",
       "",
-      report.unavailableSensors.join(", "),
+      report.unavailableSensors.map(sensorLabel).join(", "),
       ""
     );
   }
