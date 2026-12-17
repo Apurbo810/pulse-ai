@@ -11,6 +11,7 @@ import SessionCharts from "./SessionCharts";
 import { useDiagnosisReport } from "./useDiagnosisReport";
 import { useDiagnostics } from "./useDiagnostics";
 import { useSessionSamples } from "./useSessionSamples";
+import ExportButtons from "./ExportButtons";
 
 const LENGTHS = [
   { label: "30 seconds", ms: 30_000 },
@@ -144,7 +145,7 @@ export default function DiagnosePage() {
           </p>
 
           {report && <DiagnosisReportPanel report={report} crashesLoading={crashesLoading} />}
-
+          {report && samples && <ExportButtons session={shown} samples={samples} report={report} />}
           {loadError && <p className="text-sm text-destructive">{loadError}</p>}
           {loading && <p className="text-sm text-muted-foreground">Loading samples…</p>}
           {samples && <SessionCharts samples={samples} />}

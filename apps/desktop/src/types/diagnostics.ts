@@ -183,3 +183,14 @@ export interface CrashHistory {
   events: CrashEvent[]; // newest first
   counts: Record<CrashKind, number>;
 }
+
+export interface ExportRequest {
+  kind: "markdown" | "json";
+  suggestedName: string;
+  content: string;
+}
+
+export interface ExportResult {
+  saved: boolean;
+  path?: string;
+}

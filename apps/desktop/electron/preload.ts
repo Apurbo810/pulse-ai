@@ -54,4 +54,5 @@ contextBridge.exposeInMainWorld("diagnostics", {
   getSamples: (id: string) => ipcRenderer.invoke("diagnostics:getSamples", id),
   remove: (id: string) => ipcRenderer.invoke("diagnostics:remove", id),
   crashes: (days?: number) => ipcRenderer.invoke("diagnostics:crashes", days),
+  exportFile: (request: unknown) => ipcRenderer.invoke("diagnostics:export", request),
 });

@@ -2,6 +2,8 @@
 
 import type {
   CrashHistory,
+  ExportRequest,
+  ExportResult,
   RecorderStatus,
   Sample,
   SessionMeta,
@@ -17,6 +19,7 @@ declare global {
       stop: () => Promise<SessionMeta | null>;
       status: () => Promise<RecorderStatus>;
       crashes: (days?: number) => Promise<CrashHistory>;
+      exportFile: (request: ExportRequest) => Promise<ExportResult>;
       list: () => Promise<SessionMeta[]>;
       getSamples: (id: string) => Promise<Sample[]>;
       remove: (id: string) => Promise<void>;

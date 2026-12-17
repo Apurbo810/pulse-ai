@@ -620,7 +620,9 @@ All notable changes to Pulse AI will be documented in this file.
 - Added a "Developer details" section on Diagnose (latest reading, session details, crash history).
 - Changed the page header to show the current page title.
 - Fixed disk active time above 100 % in charts and fixed "-0" in comparison changes.
-
+- Added a diagnosis engine (`diagnosis.ts`): rules for memory pressure, CPU and GPU at their limit, disk saturation, CPU and GPU throttling, GPU heat and system instability from the Windows crash log. Each finding has evidence, confidence and suggested actions, and sensors the PC does not report are listed instead of guessed.
+- Added the diagnosis report on the Diagnose page.
+- Added export of the report (Markdown) and the data (JSON) through a Save dialog; the renderer never chooses the file path.
 
 #### Diagnostics
 

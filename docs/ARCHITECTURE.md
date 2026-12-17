@@ -375,6 +375,9 @@ Sample[] every 2 s  ──►  JsonlSessionStore  (userData/diagnostics)
                               └── <id>.meta.json       (progress, sensors, timing)
 ```
 
+
+The diagnosis engine (`features/diagnostics/diagnosis.ts`) is a set of pure rule functions that read a session's samples and the crash history and return findings. Export validates the request in the main process and writes only to a path the user picks in the Save dialog.
+
 Design rules:
 
 - **Sampling never waits for a sensor.** Slow reads run in their own loop and a sample copies the latest value. A reading older than three intervals is stored as `null`.

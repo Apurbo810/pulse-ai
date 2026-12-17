@@ -19,6 +19,7 @@ import { JsonlSessionStore, isValidSessionId } from "./storage";
 import { getCpuInfo, getCpuPerCore, getGpuInfo } from "../system";
 import { readProcessCounters } from "./processCounters";
 import { readCrashHistory } from "./crashes";
+import { saveExport } from "./exportFile";
 
 // The renderer can send anything, so only accept plain numbers.
 // Recordings started from the UI are always "manual".
@@ -108,6 +109,9 @@ export function createDiagnostics() {
     readCrashHistory(typeof days === "number" ? days : 30)
     );
 
+  ipcMain.handle("diagnostics:export", (event, request: unknown) =>
+    saveExport(event.sender, request)
+  );
 
   ipcMain.handle("diagnostics:list", async () => {
     await ready;
