@@ -1,6 +1,7 @@
 // apps/desktop/src/features/diagnostics/chartData.ts
 
 import type { Reading, Sample } from "@/types/diagnostics";
+import { withoutWarmup } from "./warmup";
 
 export interface Point {
   t: number; // seconds since the first sample
@@ -108,5 +109,5 @@ export function buildMetric(
   const raw = samples.map((s) => finite(def.pick(s)));
   const points = samples.map((s, i) => ({ t: (s.t - start) / 1000, value: raw[i] }));
 
-  return { def, points: downsample(points, maxPoints), stats: seriesStats(raw) };
+  return { def, points: downsample(points, maxPoints), stats: seriesStats(withoutWarmup(raw)) };
 }

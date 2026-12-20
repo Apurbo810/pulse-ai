@@ -1,4 +1,6 @@
-import { createBrowserRouter } from "react-router-dom";
+// apps/desktop/src/app/router.tsx
+
+import { createHashRouter } from "react-router-dom";
 
 import AppLayout from "@/components/layout/AppLayout";
 
@@ -9,40 +11,27 @@ import ProcessesPage from "@/features/processes/ProcessesPage";
 import AnalysisPage from "@/features/analysis/AnalysisPage";
 import DiagnosePage from "@/features/diagnostics/DiagnosePage";
 import HistoryPage from "@/features/diagnostics/HistoryPage";
+import ComingSoonPage from "@/features/shared/ComingSoonPage";
 
-export const router = createBrowserRouter([
+// A hash router works when the app is loaded from a file (packaged build),
+// where normal URL paths like /monitoring would fail after a reload.
+export const router = createHashRouter([
   {
     path: "/",
     element: <AppLayout />,
     children: [
-      {
-        index: true,
-        element: <DashboardPage />,
-      },
-      {
-        path: "monitoring",
-        element: <MonitoringPage />,
-      },
-      {
-        path: "storage",
-        element: <StoragePage />,
-      },
-      {
-        path: "processes",
-        element: <ProcessesPage />,
-      },
-      {
-        path: "analysis",
-        element: <AnalysisPage />,
-      },
-      {
-        path: "diagnose",
-        element: <DiagnosePage />,
-      },
-      {
-        path: "history",
-        element: <HistoryPage />,
-      },
+      { index: true, element: <DashboardPage /> },
+      { path: "monitoring", element: <MonitoringPage /> },
+      { path: "storage", element: <StoragePage /> },
+      { path: "processes", element: <ProcessesPage /> },
+      { path: "analysis", element: <AnalysisPage /> },
+      { path: "diagnose", element: <DiagnosePage /> },
+      { path: "history", element: <HistoryPage /> },
+      { path: "gaming", element: <ComingSoonPage title="Gaming" /> },
+      { path: "optimizer", element: <ComingSoonPage title="Optimizer" /> },
+      { path: "ai", element: <ComingSoonPage title="AI" /> },
+      { path: "settings", element: <ComingSoonPage title="Settings" /> },
+      { path: "*", element: <ComingSoonPage title="Page not found" /> },
     ],
   },
 ]);

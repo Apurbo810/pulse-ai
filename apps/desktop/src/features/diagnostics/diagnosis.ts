@@ -20,6 +20,7 @@ import {
   summarizeGpuLimits,
   type GpuLimit,
 } from "./signals";
+import { withoutWarmup } from "./warmup";
 
 // First guesses. Tune them against real sessions.
 export const THRESHOLDS = {
@@ -380,7 +381,7 @@ export function diagnose(
   crashes: CrashHistory | null = null,
   now: number = Date.now()
 ): DiagnosisReport {
-  const ctx: Ctx = { session, samples, processes: summarizeProcesses(samples, 30), crashes };
+  const ctx: Ctx = { session, samples: withoutWarmup(samples), processes: summarizeProcesses(samples, 30), crashes };
 
   const findings: DiagnosisFinding[] = [];
   for (const rule of RULES) {

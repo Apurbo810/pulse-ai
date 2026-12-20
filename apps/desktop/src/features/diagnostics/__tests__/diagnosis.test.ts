@@ -145,8 +145,13 @@ describe("gpu", () => {
 
 describe("disk", () => {
   it("is high when the disk was saturated for a quarter of the time", () => {
-    const samples = Array.from({ length: 20 }, (_, i) => sample(i, { disk: i < 6 ? 100 : 2 }));
+    const samples = Array.from({ length: 20 }, (_, i) => sample(i, { disk: i < 8 ? 100 : 2 }));
     expect(find(diagnose(session(), samples), "disk-saturation")?.severity).toBe("high");
+  });
+
+  it("ignores the first two start-up samples", () => {
+    const samples = Array.from({ length: 12 }, (_, i) => sample(i, { disk: i < 2 ? 100 : 2 }));
+    expect(ids(diagnose(session(), samples))).not.toContain("disk-saturation");
   });
 
   it("caps the Windows counter at 100 %", () => {

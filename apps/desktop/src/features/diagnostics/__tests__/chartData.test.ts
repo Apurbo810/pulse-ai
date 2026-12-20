@@ -55,6 +55,13 @@ describe("buildMetric", () => {
     expect(points[0].value).toBe(2);
   });
 
+  it("leaves the first two start-up samples out of the statistics, but still draws them", () => {
+    const samples = Array.from({ length: 12 }, (_, i) => sample(i * 1000, { cpu: i < 2 ? 100 : 10 }));
+    const { points, stats } = buildMetric(samples, cpu);
+    expect(points[0].value).toBe(100);
+    expect(stats).toEqual({ count: 10, min: 10, avg: 10, max: 10 });
+  });
+
   it("takes statistics from the raw readings, not the averaged points", () => {
     const samples = Array.from({ length: 1000 }, (_, i) => sample(i * 1000, { cpu: i === 500 ? 100 : 0 }));
     const { points, stats } = buildMetric(samples, cpu, 100);

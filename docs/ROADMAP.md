@@ -213,7 +213,7 @@ Completed but only optional left.
 - [x] Day 4: process history, crash history from the Windows Event Log, temporary Diagnostics screen
 - [x] Day 5: "Diagnose my PC" UI and history page with charts
 - [x] Day 6: diagnosis engine and report, export, daily summary
-- [ ] Day 7: second-PC test, fixes, documentation
+- [x] Day 7: second-PC test, fixes, documentation
 
 ### Known limitations
 
@@ -222,13 +222,85 @@ Completed but only optional left.
 - GPU temperature, power and throttle reasons need an NVIDIA GPU (`nvidia-smi`)
 - Dashboard and recorder both call `si.networkStats()`; a central network sampler is planned
 
----
+<!-- pulse-ai/docs/ROADMAP.md  (replaces the whole "# Week 5 — Gaming Mode" block) -->
 
-# Week 5 — Gaming Mode
+## 🔮 Phase 5 — Gaming
 
-- [ ] Game Detection
-- [ ] Performance Mode
-- [ ] Resource Optimization
+**Status:** Planned
+
+> Help gamers get the best result for their goal (competitive, streaming, story) with measurable, reversible changes.
+
+### Principles
+
+- Measure first, then change. Every tweak can be checked with a before/after recording.
+- Every change has a backup and an undo button.
+- Pulse AI never touches game memory, injects into games, or hooks into them (anti-cheat safe).
+- Games that keep settings in the cloud or in protected files are guided, not edited.
+
+### Out of scope
+
+- A Pulse AI overlay drawn inside games. FPS is shown in the Pulse AI window only.
+- Automatic key bindings for every game.
+
+### 5.1 Game detection and library
+
+- [ ] Detect running games (known list, game launcher folders, fullscreen app with high GPU use)
+- [ ] Game library with per-game notes and settings
+- [ ] Stop reporting a running game as "High CPU Usage" in Analysis (known `cs2.exe` false positive)
+- [ ] Detect when a game starts and stops
+
+### 5.2 FPS and frame time
+
+- [ ] Capture frame data without hooking the game (PresentMon-style)
+- [ ] Average FPS, 1% lows, frame-time graph
+- [ ] Stutter detection with a likely cause (background scan, memory pressure, throttling)
+- [ ] FPS added to diagnostic sessions, charts and History compare
+- [ ] Ping and packet-loss monitor
+
+### 5.3 Goal profiles
+
+- [ ] Profiles: Competitive, Streaming, Story
+- [ ] Recommendations per profile (graphics, power plan, Game Mode, background apps)
+- [ ] Apply and undo for Windows settings
+- [ ] Per-game profiles that switch when the game starts
+
+### 5.4 Display matching
+
+- [ ] Read the monitor's supported refresh rates and resolutions
+- [ ] Set the best supported refresh rate
+- [ ] Recommend an FPS cap just under the refresh rate
+- [ ] Graphics suggestions that fit the goal and the hardware (for example 60 Hz monitor, no wasted FPS)
+
+### 5.5 Sensitivity and controls
+
+- [ ] Sensitivity converter between games (DPI and cm per 360°), unit tested
+- [ ] Keybind guide: show a CS2 setup and where to set the same keys in other games
+- [ ] CS2 config read (backup before any write)
+
+### 5.6 Overlay manager
+
+- [ ] Detect running overlays (Xbox Game Bar, NVIDIA, Steam, Discord, AMD, Microsoft)
+- [ ] Show each overlay as on or off
+- [ ] Switch off what Windows allows (Game Bar); for the rest, show where to turn it off
+- [ ] Add direct switches one overlay at a time when it is safe
+
+### 5.7 Benchmark mode
+
+- [ ] Record the same game run twice and compare (builds on History compare)
+- [ ] "Did this tweak help?" result with FPS, 1% lows and temperatures
+- [ ] Export the result
+
+### 5.8 Gaming health
+
+- [ ] Windows and driver checks (Game Mode, power plan, GPU scheduling, driver age)
+- [ ] Gaming diagnosis in plain language ("GPU is the limit in this game")
+- [ ] Background app closer for game time (links to Optimizer, Week 7)
+
+### Known risks
+
+- FPS capture needs a bundled capture tool. Its license and size have to be checked before we ship it.
+- Without administrator rights, some settings cannot be read or changed.
+- Game settings formats differ per game and can change in updates.
 
 ---
 

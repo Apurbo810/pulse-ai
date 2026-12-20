@@ -29,6 +29,14 @@ describe("summarizeSession", () => {
   it("handles an empty session", () => {
     expect(summarizeSession([])).toMatchObject({ sampleCount: 0, durationSec: 0 });
   });
+
+  it("leaves start-up samples out of the statistics but counts them in the length", () => {
+    const samples = Array.from({ length: 12 }, (_, i) => sample(i * 2000, i < 2 ? 100 : 10));
+    const s = summarizeSession(samples);
+    expect(s.sampleCount).toBe(12);
+    expect(s.durationSec).toBe(22);
+    expect(s.metrics.cpu).toEqual({ count: 10, min: 10, avg: 10, max: 10 });
+  });
 });
 
 describe("compareSummaries", () => {

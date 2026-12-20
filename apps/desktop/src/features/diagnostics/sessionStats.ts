@@ -3,6 +3,7 @@
 import type { Sample } from "@/types/diagnostics";
 
 import { METRICS, seriesStats, type Point, type SeriesStats } from "./chartData";
+import { withoutWarmup } from "./warmup";
 
 export interface SessionSummary {
   sampleCount: number;
@@ -11,8 +12,9 @@ export interface SessionSummary {
 }
 
 export function summarizeSession(samples: Sample[]): SessionSummary {
+  const steady = withoutWarmup(samples);
   const metrics: Record<string, SeriesStats | null> = {};
-  for (const def of METRICS) metrics[def.key] = seriesStats(samples.map(def.pick));
+  for (const def of METRICS) metrics[def.key] = seriesStats(steady.map(def.pick));
 
   const durationSec =
     samples.length > 1 ? (samples[samples.length - 1].t - samples[0].t) / 1000 : 0;

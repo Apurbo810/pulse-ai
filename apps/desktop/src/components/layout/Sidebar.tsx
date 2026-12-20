@@ -1,5 +1,9 @@
 import NavItem from "@/components/navigation/NavItem";
 import { navigation } from "@/constants/navigation";
+import packageJson from "../../../package.json";
+
+const appVersion =
+  typeof __APP_VERSION__ === "string" ? __APP_VERSION__ : packageJson.version;
 
 export default function Sidebar() {
   return (
@@ -27,7 +31,7 @@ export default function Sidebar() {
       {/* Footer */}
       <div className="border-t p-4">
         <p className="text-xs text-muted-foreground">
-          Pulse AI v0.1.0-dev
+          Pulse AI v{appVersion}
         </p>
       </div>
     </aside>
