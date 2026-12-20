@@ -38,6 +38,7 @@ export interface SamplerDeps {
   readTopProcesses(): Promise<TopProcessSample[]>;
   readHardware(): Promise<HardwareSummary>;
   readIsAdmin(): Promise<boolean>;
+  seenGames?(): string[];
 }
 
 const DEFAULT_INTERVAL_MS = 2_000;
@@ -356,6 +357,7 @@ export class Recorder {
       sensorTiming,
       skippedSlots: active.skipped,
       maxLagMs: active.maxLagMs,
+      games: this.deps.seenGames?.() ?? [],
     };
   }
 

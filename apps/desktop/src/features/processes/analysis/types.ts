@@ -27,4 +27,5 @@ export type Finding = Omit<ProcessAnalysis, "id" | "detectedAt">;
 export interface AnalysisContext {
   totalMemoryMB: number;
   memoryUsagePercent: number;
+  gamePids?: ReadonlySet<number>; // processes of running games
 }

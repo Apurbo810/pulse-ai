@@ -143,6 +143,9 @@ export default function DiagnosePage() {
             {shown.endedAt ? ` over ${secs(shown.endedAt - shown.startedAt)}` : ""}. Gaps in a line mean the
             PC did not report that value at that moment.
           </p>
+          {shown.games && shown.games.length > 0 && (
+            <p className="text-sm">Game during this recording: {shown.games.join(", ")}</p>
+          )}
 
           {report && <DiagnosisReportPanel report={report} crashesLoading={crashesLoading} />}
           {report && samples && <ExportButtons session={shown} samples={samples} report={report} />}

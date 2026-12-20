@@ -34,7 +34,7 @@ import SeverityBadge from "./SeverityBadge";
 type SortKey = "severity" | "name" | "time";
 
 export default function AnalysisPage() {
-  const { analyses, loading, lastUpdated, refresh } = useAnalysis(3000);
+  const { analyses, runningGames, loading, lastUpdated, refresh } = useAnalysis(3000);
   const { insights, health, byId } = useInsights(analyses);
 
   const [severity, setSeverity] = useState<AnalysisSeverity | "all">("all");
@@ -109,6 +109,13 @@ export default function AnalysisPage() {
           Refresh
         </Button>
       </div>
+
+      {runningGames.length > 0 && (
+        <p className="rounded-md border p-3 text-sm text-muted-foreground">
+          Game running: {runningGames.map((r) => r.game.name).join(", ")}. High CPU, GPU and memory
+          use by a game is expected, so it is not reported here.
+        </p>
+      )}
 
       {/* Health score and priority list */}
       <div className="grid gap-4 lg:grid-cols-3">

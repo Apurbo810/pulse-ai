@@ -62,6 +62,7 @@ export function markdownExport(
     "# Pulse AI diagnosis",
     "",
     `- Recorded: ${when(session.startedAt)} (${Math.round(report.durationSec)} s, ${samples.length} samples)`,
+    ...(session.games && session.games.length > 0 ? [`- Games running: ${session.games.join(", ")}`] : []),
     `- PC: ${hw.cpuName}, ${hw.gpuName ?? "no GPU name"}, ${(hw.ramTotalMB / 1024).toFixed(1)} GB RAM`,
     `- Drives: ${drives}`,
     `- Power plan: ${hw.powerPlan ?? "unknown"}`,

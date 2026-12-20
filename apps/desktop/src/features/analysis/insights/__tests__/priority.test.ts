@@ -18,7 +18,7 @@ describe("priorityScore", () => {
     expect(score("low")).toBe(10);
   });
 
-  it("adds a duration bonus capped at ten points", () => {
+  it("adds a duration bonus capped at five points", () => {
     const at = now - 60_000;
     const oneMinute = priorityScore(
       makeProcessAnalysis({ severity: "medium", detectedAt: at }),
@@ -33,12 +33,12 @@ describe("priorityScore", () => {
       now,
     );
 
-    expect(oneMinute).toBe(31);
-    expect(tenMinutes).toBe(40);
+    expect(oneMinute).toBe(30.5);
+    expect(tenMinutes).toBe(35);
     expect(sixtyMinutes).toBe(tenMinutes);
   });
 
-  it("adds fifteen points for suspicious findings", () => {
+  it("adds ten points for suspicious findings", () => {
     const common = { severity: "high" as const, detectedAt: now };
 
     expect(
@@ -47,7 +47,7 @@ describe("priorityScore", () => {
         now,
       ) -
         priorityScore(makeProcessAnalysis({ ...common, category: "cpu" }), now),
-    ).toBe(15);
+    ).toBe(10);
   });
 
   it("does not apply a negative duration bonus to future findings", () => {
@@ -59,7 +59,7 @@ describe("priorityScore", () => {
     ).toBe(30);
   });
 
-  it("allows a long-running low suspicious finding to outrank a new medium finding", () => {
+  it("never lets a long-running low suspicious finding outrank a new medium finding", () => {
     const longRunningLow = priorityScore(
       makeProcessAnalysis({
         severity: "low",
@@ -77,8 +77,8 @@ describe("priorityScore", () => {
       now,
     );
 
-    expect(longRunningLow).toBe(35);
+    expect(longRunningLow).toBe(25);
     expect(newMedium).toBe(30);
-    expect(longRunningLow).toBeGreaterThan(newMedium);
+    expect(longRunningLow).toBeLessThan(newMedium);
   });
 });

@@ -39,4 +39,6 @@ export function createGames() {
       }))
     );
   });
+
+  return { getLibrary };
 }

@@ -36,13 +36,18 @@ export function analyzeProcesses(
   const results: ProcessAnalysis[] = [];
 
   for (const proc of processes) {
-    const findings = [
-      analyzeCpu(proc),
-      analyzeMemory(proc, ctx),
-      analyzeGpu(proc),
-      analyzeDisk(proc),
-      analyzeSuspicious(proc),
-    ].filter((f): f is Finding => f !== null);
+    const isGame = ctx.gamePids?.has(proc.pid) ?? false;
+    const findings = (
+      isGame
+        ? [analyzeSuspicious(proc)]
+        : [
+            analyzeCpu(proc),
+            analyzeMemory(proc, ctx),
+            analyzeGpu(proc),
+            analyzeDisk(proc),
+            analyzeSuspicious(proc),
+          ]
+    ).filter((f): f is Finding => f !== null);
 
     for (const finding of findings) {
       const id = `${finding.category}:${finding.title}:${proc.pid}`;

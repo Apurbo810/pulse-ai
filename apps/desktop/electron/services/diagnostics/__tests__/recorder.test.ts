@@ -120,6 +120,24 @@ describe("Recorder", () => {
     expect(calls).toEqual({ begin: 1, end: 1 });
   });
 
+  it("records which games were seen running", async () => {
+    const seen = new Set<string>();
+    const { deps } = makeDeps({
+      readTopProcesses: async () => {
+        seen.add("Counter-Strike 2");
+        return [];
+      },
+      seenGames: () => [...seen],
+    });
+    const recorder = new Recorder(store, deps, "test");
+
+    await recorder.start({ intervalMs: 1000, maxDurationMs: 60_000 });
+    await vi.advanceTimersByTimeAsync(4000);
+    const finished = await recorder.stop();
+
+    expect(finished?.games).toEqual(["Counter-Strike 2"]);
+  });
+
   it("records which sensors worked and which did not", async () => {
     const { deps } = makeDeps();
     const recorder = new Recorder(store, deps, "test");

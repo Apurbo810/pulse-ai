@@ -79,6 +79,12 @@ describe("markdownExport", () => {
     expect(out.content).toContain("CPU temperature");
     expect(out.content).not.toContain("cpuTemperature");
   });
+
+  it("names the games that were running", () => {
+    const withGame = markdownExport({ ...session, games: ["Counter-Strike 2"] }, samples, report, NOW);
+    expect(withGame.content).toContain("- Games running: Counter-Strike 2");
+    expect(out.content).not.toContain("Games running");
+  });
 });
 
 describe("jsonExport", () => {

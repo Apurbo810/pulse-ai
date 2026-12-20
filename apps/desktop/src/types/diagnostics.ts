@@ -56,7 +56,8 @@ export interface SessionMeta {
   sensors: SensorAvailability;
   sensorTiming?: Record<string, SensorTiming>; // how long each sensor read took
   skippedSlots?: number; // sampling slots lost because the app was stalled
-  maxLagMs?: number; 
+  maxLagMs?: number;
+  games?: string[]; // games seen running during the recording
   appVersion: string;
   
 }

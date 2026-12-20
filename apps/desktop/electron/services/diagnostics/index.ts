@@ -6,6 +6,8 @@ import os from "node:os";
 import si from "systeminformation";
 
 import { OWN_PROCESS_NAME, type StartOptions } from "../../../src/types/diagnostics";
+import type { GameLibrary } from "../../../src/types/games";
+import { findRunningGames } from "../../../src/features/games/detect";
 import { CounterStream } from "./counters";
 import { pickPrimaryNetwork, pickTopProcesses } from "./parsers";
 import { Recorder, type SamplerDeps } from "./recorder";
@@ -31,15 +33,20 @@ function sanitizeOptions(input: unknown): StartOptions {
   return options;
 }
 
-export function createDiagnostics() {
+export function createDiagnostics(getLibrary: (force: boolean) => Promise<GameLibrary>) {
   const store = new JsonlSessionStore(
     path.join(app.getPath("userData"), "diagnostics")
   );
   const counters = new CounterStream(2);
+  const seenGames = new Set<string>();
 
   const deps: SamplerDeps = {
-    begin: () => counters.start(),
+    begin: () => {
+      seenGames.clear();
+      counters.start();
+    },
     end: () => counters.stop(),
+    seenGames: () => [...seenGames],
 
     readCpu: () => ({ usage: getCpuInfo().usage, perCore: getCpuPerCore() }),
 
@@ -70,6 +77,20 @@ export function createDiagnostics() {
         si.processes(),
         readProcessCounters(),
       ]);
+
+      const library = await getLibrary(false).catch(() => null);
+      if (library) {
+        const running = findRunningGames(
+          library.games,
+          processes.list.map((p) => ({
+            pid: p.pid,
+            name: p.name,
+            executablePath: p.path || null,
+            memoryMB: Math.round((p.memRss || 0) / 1024),
+          }))
+        );
+        running.forEach((r) => seenGames.add(r.game.name));
+      }
 
       // Label Pulse AI's own processes, so the report can tell them from your programs
       const own = new Set(app.getAppMetrics().map((metric) => metric.pid));

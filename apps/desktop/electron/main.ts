@@ -165,8 +165,8 @@ app.whenReady().then(() => {
   );
 
   
-  createGames();
-  diagnostics = createDiagnostics();
+  const games = createGames();
+  diagnostics = createDiagnostics(games.getLibrary);
 
   createWindow();
 });
