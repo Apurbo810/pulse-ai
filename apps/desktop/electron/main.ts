@@ -11,6 +11,7 @@ import { getProcesses, endProcess } from "./services/process";
 import { getFileIcon } from "./services/icon";
 import { openFileLocation } from "./services/shell"
 import { createDiagnostics } from "./services/diagnostics";
+import { createGames } from "./services/games";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -163,7 +164,8 @@ app.whenReady().then(() => {
     }
   );
 
-
+  
+  createGames();
   diagnostics = createDiagnostics();
 
   createWindow();

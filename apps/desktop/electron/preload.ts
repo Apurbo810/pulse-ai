@@ -56,3 +56,8 @@ contextBridge.exposeInMainWorld("diagnostics", {
   crashes: (days?: number) => ipcRenderer.invoke("diagnostics:crashes", days),
   exportFile: (request: unknown) => ipcRenderer.invoke("diagnostics:export", request),
 });
+
+contextBridge.exposeInMainWorld("games", {
+  library: (force?: boolean) => ipcRenderer.invoke("games:library", force),
+  running: () => ipcRenderer.invoke("games:running"),
+});
