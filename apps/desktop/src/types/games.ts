@@ -27,3 +27,23 @@ export interface RunningGame {
   pids: number[];
   memoryMB: number;
 }
+
+
+export interface PlaySession {
+  gameId: string;
+  name: string;
+  startedAt: number;
+  endedAt: number;
+}
+
+export interface ActiveGame {
+  name: string;
+  startedAt: number;
+  lastSeen: number;
+}
+
+export interface GamesState {
+  notes: Record<string, string>;
+  sessions: PlaySession[]; // finished sessions
+  active: Record<string, ActiveGame>; // games running now
+}

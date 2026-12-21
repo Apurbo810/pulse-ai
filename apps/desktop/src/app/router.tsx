@@ -11,6 +11,7 @@ import ProcessesPage from "@/features/processes/ProcessesPage";
 import AnalysisPage from "@/features/analysis/AnalysisPage";
 import DiagnosePage from "@/features/diagnostics/DiagnosePage";
 import HistoryPage from "@/features/diagnostics/HistoryPage";
+import GamesPage from "@/features/games/GamesPage";
 import ComingSoonPage from "@/features/shared/ComingSoonPage";
 
 // A hash router works when the app is loaded from a file (packaged build),
@@ -27,7 +28,7 @@ export const router = createHashRouter([
       { path: "analysis", element: <AnalysisPage /> },
       { path: "diagnose", element: <DiagnosePage /> },
       { path: "history", element: <HistoryPage /> },
-      { path: "gaming", element: <ComingSoonPage title="Gaming" /> },
+      { path: "gaming", element: <GamesPage /> },
       { path: "optimizer", element: <ComingSoonPage title="Optimizer" /> },
       { path: "ai", element: <ComingSoonPage title="AI" /> },
       { path: "settings", element: <ComingSoonPage title="Settings" /> },

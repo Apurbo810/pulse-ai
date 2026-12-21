@@ -60,4 +60,7 @@ contextBridge.exposeInMainWorld("diagnostics", {
 contextBridge.exposeInMainWorld("games", {
   library: (force?: boolean) => ipcRenderer.invoke("games:library", force),
   running: () => ipcRenderer.invoke("games:running"),
+  state: () => ipcRenderer.invoke("games:state"),
+  refresh: () => ipcRenderer.invoke("games:refresh"),
+  setNote: (gameId: string, text: string) => ipcRenderer.invoke("games:setNote", gameId, text),
 });
