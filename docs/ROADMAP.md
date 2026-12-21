@@ -244,10 +244,10 @@ Completed but only optional left.
 
 ### 5.1 Game detection and library
 
-- [ ] Detect running games (known list, game launcher folders, fullscreen app with high GPU use)
-- [ ] Game library with per-game notes and settings
-- [ ] Stop reporting a running game as "High CPU Usage" in Analysis (known `cs2.exe` false positive)
-- [ ] Detect when a game starts and stops
+- [x] Detect running games (known list, game launcher folders, fullscreen app with high GPU use)
+- [x] Game library with per-game notes and settings
+- [x] Stop reporting a running game as "High CPU Usage" in Analysis (known `cs2.exe` false positive)
+- [x] Detect when a game starts and stops
 
 ### 5.2 FPS and frame time
 
