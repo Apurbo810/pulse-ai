@@ -251,6 +251,7 @@ Completed but only optional left.
 
 ### 5.2 FPS and frame time
 
+- [x] FPS CSV parser, histogram and per-second aggregator (tested on real CS2 and DBD captures)
 - [ ] Capture frame data without hooking the game (PresentMon-style)
 - [ ] Average FPS, 1% lows, frame-time graph
 - [ ] Stutter detection with a likely cause (background scan, memory pressure, throttling)
